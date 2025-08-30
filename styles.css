@@ -1,0 +1,172 @@
+/* ---------- Stellar School v7 (final) ---------- */
+:root{
+  --bg:#070a1a; --bg-elev:#0b1026; --text:#e7eafe; --muted:#a9b2da; --line:#1a2242;
+  --glow-pink:#ff2d6b; --glow-cyan:#27e0d6; --glow-violet:#9966ff; --glow-gold:#ffd166; --glow-lime:#b2ff59;
+  --card:#0d132e; --card-2:#10173a;
+  --radius:18px; --shadow-1:0 10px 30px rgba(0,0,0,.35); --shadow-2:0 30px 80px rgba(0,0,0,.45);
+  --header-h:92px;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#f5f7ff; --bg-elev:#ffffff; --text:#0c1130; --muted:#41507d; --line:#e6eaff; --card:#ffffff; --card-2:#f6f7ff; }
+}
+*{ box-sizing:border-box }
+html,body{ height:100% }
+body{
+  margin:0;
+  font:16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color:var(--text);
+  background:
+    radial-gradient(1200px 600px at 20% -10%, rgba(39,224,214,.12), transparent 50%),
+    radial-gradient(1000px 400px at 120% -10%, rgba(153,102,255,.14), transparent 50%),
+    var(--bg);
+  overflow-x:hidden;
+  padding-top:var(--header-h);
+}
+#starfield{ position:fixed; inset:0; z-index:-1; filter:drop-shadow(0 0 6px rgba(255,255,255,.2)); pointer-events:none }
+
+/* Header */
+.site-header{
+  position:fixed; top:0; left:0; right:0; z-index:20;
+  backdrop-filter: blur(12px);
+  background: color-mix(in oklab, var(--bg), transparent 70%);
+  border-bottom:1px solid var(--line);
+  box-shadow: var(--shadow-1);
+}
+.brand{ display:flex; align-items:center; gap:14px; padding:12px 20px 10px; position:relative }
+.logo{
+  width:36px; height:36px; display:grid; place-items:center; border-radius:50%;
+  background:
+    radial-gradient(circle at 30% 30%, var(--glow-gold), transparent 40%),
+    radial-gradient(circle at 70% 70%, var(--glow-cyan), transparent 40%),
+    linear-gradient(160deg, var(--glow-violet), var(--glow-pink));
+  box-shadow:0 0 0 2px rgba(255,255,255,.08), 0 10px 30px rgba(153,102,255,.35);
+  transform: rotate(12deg);
+}
+.brand-text h1{ margin:0; font-size: clamp(18px, 3vw, 28px) }
+.brand-text .tag{ margin:0; margin-top:2px; color:var(--muted); font-size:13px }
+
+.lang-wrap{ position:absolute; right:20px; top:10px }
+#lang{
+  appearance:none; background:linear-gradient(180deg, var(--card-2), var(--card)); color:var(--text);
+  border:1px solid var(--line); border-radius:12px; padding:8px 12px; font-size:14px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+}
+.visually-hidden{ position:absolute!important; height:1px; width:1px; overflow:hidden; clip:rect(1px,1px,1px,1px) }
+
+.site-nav{ display:flex; gap:8px; flex-wrap:wrap; padding:6px 20px 12px }
+.nav-pill{
+  appearance:none; border:none; cursor:pointer; outline:none;
+  padding:8px 12px; border-radius:999px;
+  background: linear-gradient(180deg, var(--card-2), var(--card));
+  color:var(--text);
+  border:1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+  transition: transform .12s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.nav-pill[aria-pressed="true"]{
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--glow-cyan), white 10%), inset 0 -1px 0 rgba(255,255,255,.05);
+  border-color: color-mix(in oklab, var(--glow-cyan), var(--line) 50%);
+}
+.nav-pill:hover{ transform: translateY(-1px) }
+.nav-pill:focus-visible{ outline:2px solid var(--glow-cyan); outline-offset:2px }
+
+/* Container */
+.container{ max-width:1200px; margin:24px auto; padding:0 20px }
+
+.controls{ display:flex; gap:16px; align-items:center; flex-wrap:wrap; justify-content:space-between; margin-bottom:14px }
+
+.search-wrap{ position:relative; display:flex; align-items:center; gap:10px; background:linear-gradient(180deg, var(--card-2), var(--card)); border:1px solid var(--line); border-radius:999px; padding:8px 14px; min-width:260px; flex:1 1 420px; box-shadow:inset 0 1px 0 rgba(255,255,255,.05) }
+.search-wrap input{ all:unset; flex:1; padding:6px 2px; font-size:16px }
+.search-wrap .icon{ opacity:.7; display:grid; place-items:center }
+.sort-wrap{ display:flex; align-items:center; gap:10px; background:linear-gradient(180deg, var(--card-2), var(--card)); border:1px solid var(--line); border-radius:14px; padding:8px 12px }
+.sort-label{ color:var(--muted); font-size:13px }
+#sort{ appearance:none; border:none; background:transparent; color:var(--text); font-size:15px }
+#sort:focus-visible{ outline:2px solid var(--glow-cyan); outline-offset:2px }
+
+.stats{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:16px 0 6px; color:var(--muted); font-size:14px }
+.stats .badge{ display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line); border-radius:999px; padding:6px 10px; background:linear-gradient(180deg, var(--card-2), var(--card)) }
+
+/* Grid */
+.grid{ display:grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap:16px }
+@media (max-width:1200px){ .grid{ grid-template-columns: repeat(8, 1fr); } }
+@media (max-width:800px){ .grid{ grid-template-columns: repeat(6, 1fr); } }
+@media (max-width:560px){ .grid{ grid-template-columns: repeat(4, 1fr); } }
+
+.card{
+  grid-column: span 4;
+  background: linear-gradient(180deg, var(--card-2), var(--card));
+  border:1px solid var(--line);
+  border-radius: var(--radius);
+  padding:16px;
+  box-shadow: var(--shadow-1);
+  position:relative; overflow:hidden;
+  transform-style: preserve-3d;
+  transition: transform .2s ease, box-shadow .3s ease, border-color .2s ease;
+  contain: paint;
+}
+@media (max-width:800px){ .card{ grid-column: span 6 } }
+@media (max-width:560px){ .card{ grid-column: span 4 } }
+
+.card:hover{ box-shadow: var(--shadow-2); border-color: color-mix(in oklab, var(--glow-violet), var(--line) 60%) }
+.card:focus-within{ outline:2px solid var(--glow-cyan); outline-offset:3px }
+
+.card .aura{
+  position:absolute; inset:-2px; pointer-events:none; opacity:.5;
+  background: radial-gradient(600px 200px at 0% 0%, color-mix(in oklab, var(--accent), transparent 60%) 0%, transparent 60%);
+  transition: transform .2s ease, opacity .3s ease;
+  mix-blend-mode: screen;
+}
+
+.card-header{ display:flex; align-items:center; gap:12px; margin-bottom:8px }
+.card .iconwrap{ width:46px; height:46px; min-width:46px; display:grid; place-items:center; border-radius:12px; background: radial-gradient(circle at 30% 30%, color-mix(in oklab, var(--accent), white 30%), transparent 40%), color-mix(in oklab, var(--accent), var(--bg) 80%); box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 8px 18px color-mix(in oklab, var(--accent), transparent 70%) }
+.card h3{ margin:0; font-size:18px }
+.type-badge{ margin-left:auto; font-size:12px; padding:4px 8px; border-radius:999px; color:var(--text); background: color-mix(in oklab, var(--accent), var(--bg) 70%); border:1px solid color-mix(in oklab, var(--accent), transparent 60%) }
+
+.card p{ margin:8px 0 10px; color:var(--muted); min-height:42px }
+.tags{ display:flex; gap:6px; flex-wrap:wrap }
+.tag{ font-size:12px; color:var(--text); border:1px solid var(--line); padding:4px 8px; border-radius:999px; background: linear-gradient(180deg, var(--card-2), var(--card)) }
+
+.card .meta{ display:flex; align-items:center; gap:10px; margin-top:12px; color:var(--muted); font-size:13px }
+.meta .dot{ width:6px; height:6px; border-radius:50%; background: var(--accent); box-shadow: 0 0 10px var(--accent) }
+.meta .distance{ white-space:nowrap }
+
+.card .cta{ margin-top:12px; display:flex; justify-content:flex-end }
+.card .cta button{ appearance:none; border:none; cursor:pointer; outline:none; padding:8px 12px; border-radius:12px; color:var(--text); background: linear-gradient(180deg, color-mix(in oklab, var(--accent), var(--bg) 60%), color-mix(in oklab, var(--accent), var(--bg) 80%)); border:1px solid color-mix(in oklab, var(--accent), transparent 60%); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); transition: transform .12s ease }
+.card .cta button:hover{ transform: translateY(-1px) }
+.card .cta button:focus-visible{ outline:2px solid var(--glow-cyan); outline-offset:2px }
+
+/* Dialog */
+.detail-dialog{ width:min(980px,96vw); background:linear-gradient(180deg, var(--card-2), var(--card)); border:1px solid var(--line); border-radius: calc(var(--radius) + 6px); color:var(--text); padding:0; box-shadow: var(--shadow-2) }
+.detail-dialog::backdrop{ background: radial-gradient(1000px 700px at 50% -20%, rgba(39,224,214,.12), transparent 50%), rgba(0,0,0,.65); backdrop-filter: blur(3px) }
+.dialog-header{ display:flex; align-items:center; justify-content:space-between; padding:16px 18px; border-bottom:1px solid var(--line) }
+.dialog-title{ margin:0; font-size:22px }
+.icon-btn{ appearance:none; border:none; background:transparent; color:var(--text); cursor:pointer; width:36px; height:36px; border-radius:10px; display:grid; place-items:center }
+.icon-btn:hover{ background: color-mix(in oklab, var(--bg), white 3%) }
+.dialog-body{ padding:18px; display:grid; gap:16px; grid-template-columns:3fr 2fr }
+@media (max-width:900px){ .dialog-body{ grid-template-columns:1fr } }
+.detail-panel{ background: linear-gradient(180deg, var(--card-2), var(--card)); border:1px solid var(--line); border-radius:16px; padding:14px }
+.detail-subtitle{ color:var(--muted); margin:0 0 6px; font-size:13px }
+
+.site-footer{ max-width:1200px; margin:24px auto 60px; padding:0 20px; color:var(--muted); border-top:1px dashed var(--line); padding-top:16px }
+kbd{ background: color-mix(in oklab, var(--bg), white 12%); border:1px solid var(--line); border-bottom-color: color-mix(in oklab, var(--bg), black 20%); border-radius:6px; padding:1px 6px; font-size:12px; color:var(--text) }
+
+/* Accent per type */
+.card[data-type="star"]{ --accent: var(--glow-gold) }
+.card[data-type="planet"]{ --accent: var(--glow-cyan) }
+.card[data-type="moon"]{ --accent: #9ad6ff }
+.card[data-type="galaxy"]{ --accent: var(--glow-violet) }
+.card[data-type="nebula"]{ --accent: #ff88cc }
+.card[data-type="comet"]{ --accent: var(--glow-lime) }
+.card[data-type="spacecraft"]{ --accent: #7bdff6 }
+.card[data-type="blackhole"]{ --accent: #ff6b6b }
+.card[data-type="asteroid"]{ --accent: #f7c59f }
+.card[data-type="cluster"]{ --accent: #c5f7ff }
+.card[data-type="dwarf"]{ --accent: #ffd1f7 }
+
+/* Motion prefs */
+@media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce){
+  .card{ transform:none !important } .card:hover{ transform:none !important }
+}
+
+/* misc */
+.noscript{ padding:10px; margin:10px; border:1px solid #c33; color:#c33; background:#2b0000 }
